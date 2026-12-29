@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RS Car Gun</title>
+    <link rel="stylesheet" href="style.css?v=101" />
+</head>
+<body>
+    <!-- Compact Corner Status Pill (visible when armed & mini menu is closed) -->
+    <div id="cg-hud-pill" class="cg-hud-pill hidden">
+        <span class="cg-led is-armed"></span>
+        <div class="cg-hud-copy">
+            <span class="cg-hud-kicker">CAR GUN ARMED</span>
+            <strong id="cg-hud-vehicle">Adder</strong>
+        </div>
+        <span id="cg-hud-count" class="cg-hud-count">0/18</span>
+        <kbd class="cg-kbd">F9</kbd>
+    </div>
+
+    <!-- Floating Mini Menu Drawer (right-docked, transparent game view) -->
+    <aside id="cg-drawer" class="cg-drawer hidden" role="dialog" aria-label="RS Car Gun Mini Menu">
+        <div class="cg-top-stripe"></div>
+
+        <!-- Header -->
+        <header class="cg-header">
+            <div class="cg-brand">
+                <div class="cg-logo" aria-hidden="true">
+                    <img src="rs-logo.webp" alt="" />
+                </div>
+                <div class="cg-brand-txt">
+                    <div class="cg-title-row">
+                        <span class="cg-title">RS CAR GUN</span>
+                        <span id="cg-armed-badge" class="cg-badge">STANDBY</span>
+                    </div>
+                    <span class="cg-sub">VEHICLE AMMO SELECTOR</span>
+                </div>
+            </div>
+
+            <div class="cg-head-actions">
+                <button id="cg-power-btn" class="cg-power-btn" type="button" title="Toggle Car Gun ON/OFF">
+                    <span id="cg-power-led" class="cg-led"></span>
+                    <span id="cg-power-lbl">OFF</span>
+                </button>
+                <button id="cg-close-btn" class="cg-close-btn" type="button" title="Close (ESC)">&times;</button>
+            </div>
+        </header>
+
+        <!-- Chambered Vehicle Banner -->
+        <div class="cg-chamber">
+            <div class="cg-chamber-info">
+                <span class="cg-chamber-kicker">LOADED IN CHAMBER</span>
+                <div class="cg-chamber-main">
+                    <strong id="cg-loaded-name">Adder</strong>
+                    <span id="cg-loaded-model" class="cg-code">adder</span>
+                </div>
+            </div>
+            <button id="cg-random-btn" class="cg-chip-toggle" type="button" title="Fire a random vehicle on every bullet">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+                </svg>
+                <span>RANDOM</span>
+            </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="cg-search-wrap">
+            <svg class="cg-search-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="cg-search" type="text" placeholder="Search any car name or spawn code..." autocomplete="off" spellcheck="false" />
+            <button id="cg-search-clear" class="cg-clear-btn hidden" type="button" title="Clear search">&times;</button>
+        </div>
+
+        <!-- Category Filter Strip -->
+        <div class="cg-category-nav">
+            <button id="cg-cat-prev" class="cg-cat-arrow" type="button" aria-label="Scroll categories left">&#8249;</button>
+            <div id="cg-categories" class="cg-categories" aria-label="Vehicle categories"></div>
+            <button id="cg-cat-next" class="cg-cat-arrow" type="button" aria-label="Scroll categories right">&#8250;</button>
+        </div>
+
+        <!-- Vehicle List -->
+        <div id="cg-vehicle-list" class="cg-vehicle-list"></div>
+
+        <!-- Compact Firing Physics Controls -->
+        <section class="cg-controls">
+            <div class="cg-slider-row">
+                <div class="cg-slider-head">
+                    <span>LAUNCH SPEED</span>
+                    <strong id="cg-speed-val">95 m/s</strong>
+                </div>
+                <input id="cg-speed-slider" type="range" min="30" max="220" step="5" value="95" />
+            </div>
+
+            <div class="cg-toggle-row">
+                <button class="cg-opt-btn is-on" data-opt="randomColor" type="button">PAINT: RNG</button>
+                <button class="cg-opt-btn" data-opt="spinShot" type="button">SPIN: OFF</button>
+                <button class="cg-opt-btn" data-opt="explodeHit" type="button">BOOM: OFF</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="cg-footer">
+            <span id="cg-result-meta" class="cg-meta">0 vehicles</span>
+            <button id="cg-clear-cars-btn" class="cg-clear-cars" type="button" title="Delete all vehicles shot by your gun">
+                CLEAR CARS (<span id="cg-active-count">0</span>/<span id="cg-max-count">18</span>)
+            </button>
+        </footer>
+    </aside>
+
+    <script src="rs-uiscale.js"></script>
+    <script src="script.js?v=101"></script>
+</body>
+</html>
